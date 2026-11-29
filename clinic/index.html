@@ -480,11 +480,16 @@ function backup(){
   const name='physio-art-'+todayISO()+'.json';
   const blob=new Blob([JSON.stringify({app:'physio-art-clinic',v:1,at:Date.now(),data:DB,private:PDB},null,1)],{type:'application/json'});
   const file=new File([blob],name,{type:'application/json'});
+  const dl=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
   try{
-   if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],title:name});
-   else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
-   localStorage.setItem('pa_last_backup',Date.now());toast('النسخة اتعملت ✓');backup();
-  }catch(e){if(e.name!=='AbortError')toast('ماتعملتش، جرّب تاني')}
+   let shared=false;
+   if(navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file],title:name});shared=true}
+    catch(e){if(e.name==='AbortError')return;} // لو المشاركة فشلت لأي سبب تاني، نكمّل بالتنزيل المباشر
+   }
+   if(!shared)dl();
+   localStorage.setItem('pa_last_backup',Date.now());toast(shared?'النسخة اتعملت ✓':'النسخة اتنزلت على التليفون ✓');backup();
+  }catch(e){toast('ماتعملتش ('+(e&&e.name||'خطأ')+')، جرّب تاني')}
  };
  $('#im').onclick=()=>$('#fi').click();
  $('#fi').onchange=async e=>{

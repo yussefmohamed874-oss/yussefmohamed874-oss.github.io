@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102b49">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Physio Art | إدارة المرضى</title>
+<style>
+:root{--navy:#102b49;--navy2:#173c60;--gold:#c9a45c;--bg:#f3f6fa;--ink:#182536;--muted:#6b7a8c;--line:#e3e9f0;--green:#16845b;--red:#c44747;--amber:#ad741b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,Tahoma,Arial,sans-serif;font-size:16px;padding-bottom:90px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+header{background:linear-gradient(115deg,var(--navy),var(--navy2));color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px}
+header h1{margin:0;font-size:18px;letter-spacing:.5px}
+header small{display:block;color:#c9d4df;font-size:12px}
+.badge{background:var(--gold);color:#152b40;border-radius:20px;padding:2px 9px;font-size:13px;font-weight:700}
+main{padding:14px;max-width:720px;margin:auto}
+h2{font-size:19px;margin:4px 0 12px}
+h3{margin:0 0 12px;font-size:17px}
+.muted{color:var(--muted);font-size:13px}
+.panel,.card,.stat{background:#fff;border:1px solid var(--line);border-radius:14px}
+.panel{padding:14px;margin-bottom:12px}
+.card{padding:12px 14px;margin-bottom:9px}
+.card[data-act]{cursor:pointer}
+.card:active{background:#f5f8fb}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sub{color:var(--muted);font-size:13px;margin-top:3px}
+.pill{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700;background:#edf2f7;color:#526176;white-space:nowrap}
+.pill.green{background:#e8f6ef;color:var(--green)}
+.pill.red{background:#fff0f0;color:var(--red)}
+.pill.amber{background:#fff6e6;color:var(--amber)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.stat{padding:13px}
+.stat small{color:var(--muted)}
+.stat strong{display:block;font-size:28px;color:var(--navy);margin-top:4px}
+.hero{background:linear-gradient(115deg,var(--navy),var(--navy2));color:#fff;border-radius:16px;padding:16px;margin-bottom:12px}
+.hero b{font-size:30px;color:var(--gold)}
+.btn{border:0;border-radius:11px;padding:12px 16px;font-weight:700;background:var(--gold);color:#152b40}
+.btn.light{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.btn.dark{background:var(--navy);color:#fff}
+.btn.danger{background:#fff0f0;color:var(--red);border:1px solid #f1cccc}
+.btn.sm{padding:8px 12px;font-size:14px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btns>*{flex:1;text-align:center;text-decoration:none;min-width:90px}
+a.btn{display:inline-block}
+.fld{display:block;margin-bottom:11px}
+.fld span{display:block;font-size:13px;font-weight:700;color:#526176;margin-bottom:5px}
+.fld input,.fld select,.fld textarea,.bar input,.bar select{width:100%;border:1px solid #d6dfe9;border-radius:10px;padding:11px;background:#fff}
+.fld textarea{min-height:80px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bar{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.bar .f{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.bar select{padding:9px 6px;font-size:14px}
+nav{position:fixed;bottom:0;inset-inline:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav button{border:0;background:none;padding:9px 2px 8px;color:#7a8898;font-size:12px;font-weight:700;position:relative}
+nav button i{display:block;font-style:normal;font-size:21px;line-height:1.2}
+nav button.on{color:var(--navy)}
+nav button.on::before{content:"";position:absolute;top:0;inset-inline:28%;height:3px;background:var(--gold);border-radius:0 0 4px 4px}
+nav .dot{position:absolute;top:4px;inset-inline-start:calc(50% + 6px);background:var(--red);color:#fff;border-radius:10px;font-size:11px;padding:0 5px;min-width:17px}
+.fab{position:fixed;bottom:calc(76px + env(safe-area-inset-bottom));inset-inline-start:16px;width:56px;height:56px;border-radius:50%;border:0;background:var(--gold);color:#152b40;font-size:30px;box-shadow:0 4px 14px #0004;z-index:7}
+.ov{position:fixed;inset:0;background:#0b1b2b99;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sh{background:#fff;border-radius:18px 18px 0 0;width:100%;max-width:720px;max-height:92vh;overflow:auto;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.hidden{display:none!important}
+.empty{text-align:center;color:var(--muted);padding:26px 10px}
+.sec{margin:16px 2px 8px;font-weight:700;color:var(--navy);display:flex;justify-content:space-between}
+.bars .b{margin-bottom:9px}
+.bars .t{display:flex;justify-content:space-between;font-size:13px;margin-bottom:3px}
+.bars .tr{height:8px;background:#edf2f7;border-radius:6px;overflow:hidden}
+.bars .tr i{display:block;height:100%;background:var(--gold)}
+.warn{background:#fff8e9;border:1px solid #f0dfbd;color:#75551e;padding:11px;border-radius:10px;font-size:13px;line-height:1.8;margin-bottom:12px}
+.log{border-inline-start:3px solid var(--gold);padding:2px 10px;margin:8px 0;font-size:13px}
+.toast{position:fixed;bottom:calc(90px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#182536;color:#fff;padding:10px 18px;border-radius:24px;font-size:14px;z-index:40;max-width:90%}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:right}
+textarea.code{font-family:monospace;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>PHYSIO ART</h1><small>إدارة المرضى والمتابعات · د. يوسف المصري</small></div>
+  <span class="badge hidden" id="hb"></span>
+</header>
+<main id="view"></main>
+<button class="fab" data-act="add" aria-label="إضافة مريض">+</button>
+<nav>
+  <button data-tab="home"><i>▦</i>الرئيسية</button>
+  <button data-tab="follow"><i>◷</i>المتابعات<span class="dot hidden" id="nb"></span></button>
+  <button data-tab="patients"><i>♙</i>المرضى</button>
+  <button data-tab="more"><i>⚙</i>النسخ والإعدادات</button>
+</nav>
+<div class="ov hidden" id="ov"><div class="sh" id="sh"></div></div>
+<div class="toast hidden" id="toast"></div>
+<input type="file" id="fJson" accept=".json,application/json" class="hidden">
+<input type="file" id="fCsv" accept=".csv,text/csv,text/plain" class="hidden">
+<script>
+'use strict';
+const KEY='physioArtManager_v2';
+const STATUSES=[['active','نشط'],['needs','يحتاج متابعة'],['paused','متوقف مؤقتاً'],['stopped','توقف نهائياً'],['done','مكتمل']];
+const SL=Object.fromEntries(STATUSES);
+const DEF={
+  services:[{n:'علاج طبيعي برايفت',d:7},{n:'علاج طبيعي بالعيادة',d:7},{n:'تغذية علاجية وتخسيس',d:14},{n:'نحت القوام / كرايو',d:7},{n:'متابعة حقن بديل التكميم',d:30},{n:'تغذية الجيم (Women Health)',d:14}],
+  branches:['حلوان','التبين','المعصرة','برايفت / زيارات منزلية','الجيم'],
+  inactiveDays:30,lastBackup:''
+};
+let db=load(), ui={tab:'home',q:'',fb:'',fs:'',fst:'',arch:false,lim:100}, imp=null;
+const $=s=>document.querySelector(s);
+const p2=n=>String(n).padStart(2,'0');
+function load(){
+  try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.patients)){x.settings=Object.assign({},DEF,x.settings||{});x.nextCode=x.nextCode||x.patients.length+1;return x}}catch(e){}
+  return {v:2,patients:[],nextCode:1,settings:JSON.parse(JSON.stringify(DEF))};
+}
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){alert('تعذر الحفظ: مساحة التخزين ممتلئة. اعمل نسخة احتياطية الأول.')}
+  render();
+}
+function today(){const d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
+function dObj(s){const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)}
+function days(a,b){return Math.round((dObj(b)-dObj(a))/864e5)}
+function addDays(s,n){const d=dObj(s);d.setDate(d.getDate()+n);return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
+function fmt(s){return s?s.slice(8)+'/'+s.slice(5,7)+'/'+s.slice(0,4):'—'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function uid(){return 'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function toLatin(s){return String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d))}
+function normPhone(s){
+  let d=toLatin(s).replace(/\D/g,'');
+  if(d.startsWith('0020'))d='0'+d.slice(4);
+  else if(d.startsWith('20')&&d.length>=12)d='0'+d.slice(2);
+  else if(d.length===10&&d[0]==='1')d='0'+d;
+  return d;
+}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.remove('hidden');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.add('hidden'),2600)}
+function sheet(h){$('#sh').innerHTML=h;$('#ov').classList.remove('hidden')}
+function closeSheet(){$('#ov').classList.add('hidden');$('#sh').innerHTML=''}
+const stCls=s=>s==='active'?'green':s==='needs'?'red':s==='paused'?'amber':'';
+
+/* ---------- المتابعات ---------- */
+function tasks(){
+  const t=today(),o={overdue:[],today:[],needs:[],inactive:[],finished:[]};
+  for(const p of db.patients){
+    if(p.archived||p.status==='done'||p.status==='stopped')continue;
+    const set=p.next&&p.next<t?'overdue':p.next===t?'today':null;
+    if(set)o[set].push(p);
+    else if(p.status==='needs')o.needs.push(p);
+    else if(p.status==='active'&&!p.next&&p.last&&days(p.last,t)>=db.settings.inactiveDays)o.inactive.push(p);
+    if(p.status==='active'&&p.sessions!==''&&p.sessions!=null&&+p.sessions===0)o.finished.push(p);
+  }
+  o.overdue.sort((a,b)=>a.next.localeCompare(b.next));
+  return o;
+}
+function dueCount(){const o=tasks();return o.overdue.length+o.today.length}
+
+/* ---------- الشاشات ---------- */
+function render(){
+  document.querySelectorAll('nav [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===ui.tab));
+  $('.fab').classList.toggle('hidden',ui.tab==='more');
+  const n=dueCount();
+  const nb=$('#nb');nb.textContent=n;nb.classList.toggle('hidden',!n);
+  ({home:rHome,follow:rFollow,patients:rPatients,more:rMore})[ui.tab]();
+}
+function card(p,extra){
+  return `<div class="card" data-act="open" data-id="${p.id}"><div class="row"><b>${esc(p.name)}</b><span class="pill ${stCls(p.status)}">${SL[p.status]||''}</span></div><div class="sub">${esc(p.service||'بدون خدمة')} · ${esc(p.branch||'')}</div>${extra?`<div class="sub" style="color:var(--ink)">${extra}</div>`:''}</div>`;
+}
+function bars(map,total){
+  const e=Object.entries(map).sort((a,b)=>b[1]-a[1]);
+  if(!e.length)return '<div class="muted">لا توجد بيانات بعد</div>';
+  return '<div class="bars">'+e.map(([k,v])=>`<div class="b"><div class="t"><span>${esc(k||'غير محدد')}</span><b>${v}</b></div><div class="tr"><i style="width:${Math.round(v/total*100)}%"></i></div></div>`).join('')+'</div>';
+}
+function rHome(){
+  const act=db.patients.filter(p=>!p.archived),m=today().slice(0,7),o=tasks();
+  const due=o.overdue.length+o.today.length,br={},sv={};
+  act.forEach(p=>{br[p.branch]=(br[p.branch]||0)+1;sv[p.service]=(sv[p.service]||0)+1});
+  const old=db.settings.lastBackup?days(db.settings.lastBackup.slice(0,10),today()):null;
+  const need=act.length>0&&(old===null||old>=14);
+  $('#view').innerHTML=`
+  <div class="muted" style="margin-bottom:8px">${new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div>
+  ${need?`<div class="warn">${old===null?'لسه ما عملتش نسخة احتياطية.':'آخر نسخة احتياطية من '+old+' يوم.'} بياناتك على موبايلك بس، فاعمل نسخة وابعتها لنفسك على واتساب أو ايميل. <div class="btns"><button class="btn sm dark" data-act="exportJson">نسخة احتياطية دلوقتي</button></div></div>`:''}
+  <div class="hero"><div>محتاجين متابعة</div><b>${due}</b> <span>مريض (${o.today.length} النهارده · ${o.overdue.length} متأخر)</span>
+    <div class="btns"><button class="btn sm" data-tab="follow">افتح قائمة المتابعات</button></div></div>
+  <div class="stats">
+    <div class="stat"><small>إجمالي المرضى</small><strong>${act.length}</strong></div>
+    <div class="stat"><small>نشطين</small><strong>${act.filter(p=>p.status==='active').length}</strong></div>
+    <div class="stat"><small>جدد الشهر ده</small><strong>${act.filter(p=>(p.registered||'').startsWith(m)).length}</strong></div>
+    <div class="stat"><small>خلصوا الباقة</small><strong>${o.finished.length}</strong></div>
+  </div>
+  <div class="panel"><h3>المرضى حسب الفرع</h3>${bars(br,act.length||1)}</div>
+  <div class="panel"><h3>المرضى حسب الخدمة</h3>${bars(sv,act.length||1)}</div>
+  ${act.length?'':'<div class="empty">ابدأ بإضافة أول مريض بزرار + أو استورد قايمتك من ملف Excel/CSV من تبويب النسخ والإعدادات.</div>'}`;
+}
+function group(title,list,extraFn){
+  if(!list.length)return '';
+  return `<div class="sec"><span>${title}</span><span class="muted">${list.length}</span></div>`+list.map(p=>card(p,extraFn?extraFn(p):'')).join('');
+}
+function rFollow(){
+  const o=tasks(),t=today();
+  const html=
+    group('متأخرة',o.overdue,p=>`كان ميعاده ${fmt(p.next)} (متأخر ${days(p.next,t)} يوم)`)+
+    group('النهارده',o.today,p=>`متابعة النهارده`)+
+    group('محتاج تواصل',o.needs,p=>p.last?`آخر زيارة ${fmt(p.last)}`:'')+
+    group('ما حضرش من فترة',o.inactive,p=>`آخر زيارة ${fmt(p.last)} (من ${days(p.last,t)} يوم)`)+
+    group('خلّص الباقة',o.finished,p=>'الجلسات المتبقية: 0 — محتاج تجديد أو تقييم جديد');
+  $('#view').innerHTML=`<h2>المتابعات</h2>${html||'<div class="empty">مفيش متابعات مطلوبة دلوقتي 👌</div>'}
+  <div class="muted" style="margin-top:14px">«ما حضرش من فترة» = مريض نشط ما عندوش موعد متابعة وآخر زيارة من ${db.settings.inactiveDays} يوم أو أكتر (بتتغير من الإعدادات).</div>`;
+}
+function filtered(){
+  const q=ui.q.trim().toLowerCase(),qd=normPhone(ui.q);
+  return db.patients.filter(p=>{
+    if(!!p.archived!==ui.arch)return false;
+    if(ui.fb&&p.branch!==ui.fb)return false;
+    if(ui.fs&&p.service!==ui.fs)return false;
+    if(ui.fst&&p.status!==ui.fst)return false;
+    if(!q)return true;
+    return p.name.toLowerCase().includes(q)||(qd.length>=3&&p.phone.includes(qd))||String(p.code)===q.replace('#','');
+  }).sort((a,b)=>a.name.localeCompare(b.name,'ar'));
+}
+function opts(list,val,blank){
+  const l=list.slice();if(val&&!l.includes(val))l.push(val);
+  return (blank!==undefined?`<option value="">${blank}</option>`:'')+l.map(x=>`<option ${x===val?'selected':''}>${esc(x)}</option>`).join('');
+}
+function rPatients(){
+  const s=db.settings;
+  $('#view').innerHTML=`<h2>${ui.arch?'الأرشيف':'المرضى'}</h2>
+  <div class="bar"><input id="q" type="search" placeholder="ابحث بالاسم أو الرقم أو #رقم الملف" value="${esc(ui.q)}">
+   <div class="f"><select id="fb">${opts(s.branches,ui.fb,'كل الفروع')}</select><select id="fs">${opts(s.services.map(x=>x.n),ui.fs,'كل الخدمات')}</select>
+   <select id="fst"><option value="">كل الحالات</option>${STATUSES.map(([k,v])=>`<option value="${k}" ${ui.fst===k?'selected':''}>${v}</option>`).join('')}</select></div>
+   <button class="btn light sm" data-act="toggleArch">${ui.arch?'⬅ رجوع للمرضى':'عرض الأرشيف'}</button></div>
+  <div id="plist"></div>`;
+  rList();
+}
+function rList(){
+  const l=filtered(),e=$('#plist');if(!e)return;
+  e.innerHTML=(l.length?l.slice(0,ui.lim).map(p=>card(p,esc(p.phone)+(p.next?' · متابعة '+fmt(p.next):''))).join(''):'<div class="empty">مفيش نتائج.</div>')+
+    (l.length>ui.lim?`<button class="btn light" style="width:100%" data-act="more">عرض المزيد (${l.length-ui.lim})</button>`:'')+
+    `<div class="muted" style="text-align:center;margin-top:8px">${l.length} مريض</div>`;
+}
+function rMore(){
+  const s=db.settings;
+  $('#view').innerHTML=`<h2>النسخ والإعدادات</h2>
+  <div class="panel"><h3>النسخ الاحتياطي</h3>
+   <p class="muted">بياناتك محفوظة على الموبايل ده بس. لو مسحت بيانات المتصفح أو ضاع الموبايل هتضيع. اعمل نسخة كل أسبوع وابعتها لنفسك.</p>
+   <p class="muted">آخر نسخة: ${s.lastBackup?fmt(s.lastBackup.slice(0,10)):'لسه'} · التخزين: <span id="pst">...</span></p>
+   <div class="btns"><button class="btn" data-act="exportJson">نسخة احتياطية (JSON)</button><button class="btn light" data-act="exportCsv">تصدير CSV</button><button class="btn light" data-act="pickJson">استرجاع نسخة</button></div></div>
+  <div class="panel"><h3>استيراد مرضى من ملف</h3>
+   <p class="muted">من Excel: احفظ الملف كـ CSV (UTF-8) وبعدين اخترو هنا. هتشوف معاينة قبل الحفظ، والأرقام المكررة بتتخطى.</p>
+   <div class="btns"><button class="btn light" data-act="pickCsv">اختيار ملف CSV</button></div></div>
+  <form class="panel" id="sform"><h3>الإعدادات</h3>
+   <label class="fld"><span>الخدمات (سطر لكل خدمة: الاسم | أيام المتابعة الافتراضية)</span><textarea class="code" name="services" rows="7">${esc(s.services.map(x=>x.n+' | '+x.d).join('\n'))}</textarea></label>
+   <label class="fld"><span>الفروع (سطر لكل فرع)</span><textarea class="code" name="branches" rows="6">${esc(s.branches.join('\n'))}</textarea></label>
+   <label class="fld"><span>اعتبر المريض النشط «ما حضرش من فترة» بعد كام يوم من آخر زيارة</span><input type="number" min="1" name="inactive" value="${s.inactiveDays}"></label>
+   <button class="btn dark" style="width:100%">حفظ الإعدادات</button></form>
+  <div class="warn">التطبيق ده قفله هو قفل موبايلك. ما تسيبش الموبايل مفتوح، وما تدخلش تفاصيل طبية حساسة لو حد تاني بيستخدم الجهاز.</div>`;
+  if(navigator.storage&&navigator.storage.persisted)navigator.storage.persisted().then(r=>{const e=$('#pst');if(e)e.textContent=r?'محمي':'عادي (ثبّت التطبيق على الشاشة الرئيسية لحمايته)'});
+  else{const e=$('#pst');if(e)e.textContent='عادي'}
+}
+
+/* ---------- المريض ---------- */
+function field(l,i){return `<label class="fld"><span>${l}</span>${i}</label>`}
+function patientForm(p){
+  p=p||{};const s=db.settings;
+  sheet(`<h3>${p.id?'تعديل ملف المريض':'مريض جديد'}</h3><form id="pform" data-id="${p.id||''}">
+   ${field('الاسم *',`<input name="name" required value="${esc(p.name||'')}">`)}
+   ${field('رقم الموبايل / واتساب *',`<input name="phone" required inputmode="tel" value="${esc(p.phone||'')}">`)}
+   ${field('الخدمة',`<select name="service">${opts(s.services.map(x=>x.n),p.service,'اختر الخدمة')}</select>`)}
+   ${field('الفرع',`<select name="branch">${opts(s.branches,p.branch||ui.fb||'')}</select>`)}
+   ${field('الحالة',`<select name="status">${STATUSES.map(([k,v])=>`<option value="${k}" ${(p.status||'active')===k?'selected':''}>${v}</option>`).join('')}</select>`)}
+   <div class="two">${field('تاريخ التسجيل',`<input type="date" name="registered" value="${p.registered||today()}">`)}${field('آخر زيارة',`<input type="date" name="last" value="${p.last||''}">`)}</div>
+   <div class="two">${field('المتابعة الجاية',`<input type="date" name="next" value="${p.next||''}">`)}${field('الجلسات المتبقية',`<input type="number" min="0" name="sessions" value="${p.sessions??''}">`)}</div>
+   ${field('ملاحظات',`<textarea name="notes">${esc(p.notes||'')}</textarea>`)}
+   <div class="btns"><button class="btn dark">حفظ</button><button type="button" class="btn light" data-act="closeSheet">إلغاء</button></div></form>`);
+}
+function savePatient(f){
+  const d=Object.fromEntries(new FormData(f)),id=f.dataset.id,name=d.name.trim(),pn=normPhone(d.phone);
+  if(!name||pn.length<8){toast('الاسم ورقم صحيح مطلوبين');return}
+  const dup=db.patients.find(x=>x.id!==id&&x.phone===pn);
+  if(dup&&!confirm(`الرقم ده مسجل بالفعل باسم "${dup.name}". تسجله برضو؟`))return;
+  if(!/^01[0125]\d{8}$/.test(pn)&&!confirm('الرقم مش شكل موبايل مصري معتاد. تكمل؟'))return;
+  const rec={name,phone:pn,service:d.service,branch:d.branch,status:d.status,registered:d.registered||today(),last:d.last,next:d.next,sessions:d.sessions===''?'':+d.sessions,notes:d.notes.trim()};
+  if(id){const p=db.patients.find(x=>x.id===id);if(p.status!==rec.status)p.log.push({d:today(),t:'تغيير الحالة إلى '+SL[rec.status]});Object.assign(p,rec)}
+  else db.patients.push(Object.assign({id:uid(),code:db.nextCode++,archived:false,log:[]},rec));
+  closeSheet();save();toast('تم الحفظ');
+}
+function openPatient(id){
+  const p=db.patients.find(x=>x.id===id);if(!p)return;
+  const wa='https://wa.me/20'+p.phone.replace(/^0/,'');
+  sheet(`<div class="row"><h3 style="margin:0">${esc(p.name)}</h3><span class="pill ${stCls(p.status)}">${SL[p.status]}</span></div>
+   <div class="muted" style="margin:4px 0 10px">ملف #${p.code}${p.archived?' · مؤرشف':''}</div>
+   <div class="btns"><a class="btn dark" href="tel:${p.phone}">اتصال</a><a class="btn light" target="_blank" rel="noopener" href="${wa}">واتساب</a></div>
+   <p style="line-height:2">📞 ${esc(p.phone)}<br>🩺 ${esc(p.service||'—')}<br>📍 ${esc(p.branch||'—')}<br>📅 التسجيل: ${fmt(p.registered)} · آخر زيارة: ${fmt(p.last)}<br>⏰ المتابعة الجاية: <b>${fmt(p.next)}</b><br>🔢 الجلسات المتبقية: ${p.sessions===''?'—':p.sessions}</p>
+   ${p.notes?`<div class="panel" style="white-space:pre-wrap">${esc(p.notes)}</div>`:''}
+   <div class="btns"><button class="btn" data-act="done" data-id="${p.id}">تسجيل زيارة / متابعة</button><button class="btn light" data-act="edit" data-id="${p.id}">تعديل</button></div>
+   <div class="btns">${p.archived?`<button class="btn light" data-act="restore" data-id="${p.id}">استرجاع من الأرشيف</button>`:`<button class="btn danger" data-act="archive" data-id="${p.id}">أرشفة</button>`}<button class="btn light" data-act="closeSheet">إغلاق</button></div>
+   <div class="sec"><span>السجل</span></div>${p.log.length?p.log.slice().reverse().map(l=>`<div class="log"><b>${fmt(l.d)}</b> — ${esc(l.t)}</div>`).join(''):'<div class="muted">لا يوجد سجل بعد</div>'}`);
+}
+function doneSheet(id){
+  const p=db.patients.find(x=>x.id===id),iv=(db.settings.services.find(s=>s.n===p.service)||{}).d||14;
+  sheet(`<h3>تسجيل زيارة / متابعة — ${esc(p.name)}</h3><form id="dform" data-id="${id}">
+   ${field('النوع',`<select name="kind"><option value="v">زيارة (تحدّث آخر زيارة)</option><option value="c">اتصال / رسالة</option></select>`)}
+   ${field('المتابعة الجاية (سيبها فاضية لو مفيش)',`<input type="date" name="next" value="${addDays(today(),iv)}">`)}
+   ${p.sessions!==''?`<label class="fld"><span><input type="checkbox" name="dec" checked style="width:auto"> خصم جلسة (المتبقي ${p.sessions})</span></label>`:''}
+   ${field('ملاحظة (اختياري)',`<input name="note">`)}
+   <div class="btns"><button class="btn dark">حفظ</button><button type="button" class="btn light" data-act="closeSheet">إلغاء</button></div></form>`);
+}
+function saveDone(f){
+  const d=Object.fromEntries(new FormData(f)),p=db.patients.find(x=>x.id===f.dataset.id),t=today();
+  if(d.kind==='v'){p.last=t;if(d.dec&&p.sessions!==''&&p.sessions>0)p.sessions--;}
+  p.next=d.next||'';
+  if(p.status==='needs')p.status='active';
+  p.log.push({d:t,t:(d.kind==='v'?'زيارة':'اتصال / رسالة')+(d.note?': '+d.note.trim():'')});
+  closeSheet();save();toast('تم التسجيل');
+}
+
+/* ---------- نسخ واستيراد ---------- */
+function download(name,text,type){
+  const a=document.createElement('a'),u=URL.createObjectURL(new Blob([text],{type}));
+  a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+}
+function exportJson(){
+  db.settings.lastBackup=new Date().toISOString();
+  try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}
+  download('physio-art-backup-'+today()+'.json',JSON.stringify(db,null,2),'application/json');
+  toast('تم تنزيل النسخة الاحتياطية');render();
+}
+function csvCell(v){v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function exportCsv(){
+  const h=['رقم الملف','الاسم','الموبايل','الخدمة','الفرع','الحالة','التسجيل','آخر زيارة','المتابعة الجاية','الجلسات المتبقية','ملاحظات','مؤرشف'];
+  const rows=db.patients.map(p=>[p.code,p.name,p.phone,p.service,p.branch,SL[p.status],p.registered,p.last,p.next,p.sessions,p.notes,p.archived?'نعم':'']);
+  download('physio-art-patients-'+today()+'.csv','﻿'+[h,...rows].map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8');
+}
+function restoreJson(text){
+  try{
+    const x=JSON.parse(text);
+    if(!x||!Array.isArray(x.patients)||x.patients.some(p=>!p||!p.id||!p.name||!p.phone))throw 0;
+    if(!confirm(`استرجاع ${x.patients.length} مريض؟ ده هيستبدل البيانات الحالية (${db.patients.length} مريض).`))return;
+    x.patients.forEach(p=>{p.log=p.log||[];p.archived=!!p.archived});
+    x.settings=Object.assign({},DEF,x.settings||{});x.nextCode=x.nextCode||x.patients.length+1;
+    db=x;save();toast('تم الاسترجاع');
+  }catch(e){alert('ملف النسخة الاحتياطية غير صالح.')}
+}
+function parseCSV(t){
+  t=t.replace(/^﻿/,'');const f1=t.split('\n')[0],c=(s)=>f1.split(s).length;
+  const dl=c(';')>c(',')?';':c('\t')>c(',')?'\t':',';
+  const rows=[];let r=[],f='',q=false;
+  for(let i=0;i<t.length;i++){const ch=t[i];
+    if(q){if(ch==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=ch}
+    else if(ch==='"')q=true;
+    else if(ch===dl){r.push(f);f=''}
+    else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;r.push(f);f='';rows.push(r);r=[]}
+    else f+=ch}
+  if(f!==''||r.length){r.push(f);rows.push(r)}
+  return rows.filter(r=>r.some(x=>x.trim()!==''));
+}
+function pDate(s){
+  s=toLatin(String(s||'').trim());if(!s)return '';
+  const ok=(y,m,d)=>{y=+y;m=+m;d=+d;const o=new Date(y,m-1,d);return o.getFullYear()===y&&o.getMonth()===m-1&&o.getDate()===d?y+'-'+p2(m)+'-'+p2(d):''};
+  let m=s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/);if(m)return ok(m[1],m[2],m[3]);
+  m=s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})/);if(m)return ok(m[3],m[2],m[1]);
+  return '';
+}
+const MAPKEYS=[['name','الاسم',/اسم|name/i],['phone','الموبايل',/موبايل|هاتف|تليفون|رقم|phone|mobile|tel/i],['service','الخدمة',/خدم|service/i],['branch','الفرع',/فرع|branch/i],['last','آخر زيارة',/آخر|اخر|last/i],['next','المتابعة الجاية',/متابع|next|follow/i],['notes','ملاحظات',/ملاحظ|note/i]];
+function startImport(buf){
+  let text;try{text=new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch(e){text=new TextDecoder('windows-1256').decode(buf)}
+  const rows=parseCSV(text);
+  if(rows.length<2){alert('الملف فاضي أو من غير صفوف.');return}
+  const head=rows[0].map(h=>h.trim()),map={},used=new Set();
+  MAPKEYS.forEach(([k,,re])=>{const i=head.findIndex((h,j)=>!used.has(j)&&re.test(h));if(i>=0){map[k]=i;used.add(i)}else map[k]=-1});
+  imp={rows:rows.slice(1),head,map};importSheet();
+}
+function analyze(){
+  const seen=new Set(db.patients.map(p=>p.phone)),res={ok:[],dup:[],bad:[]};
+  imp.rows.forEach((r,i)=>{
+    const g=k=>imp.map[k]>=0?(r[imp.map[k]]||'').trim():'';
+    const name=g('name'),phone=normPhone(g('phone'));
+    if(!name||phone.length<8){res.bad.push(i+2);return}
+    if(seen.has(phone)){res.dup.push({name,phone});return}
+    seen.add(phone);
+    res.ok.push({name,phone,service:g('service'),branch:g('branch'),last:pDate(g('last')),next:pDate(g('next')),notes:g('notes')});
+  });
+  return res;
+}
+function importSheet(){
+  const a=analyze();imp.res=a;
+  sheet(`<h3>استيراد من ملف CSV</h3><p class="muted">اختار العمود المناسب لكل خانة:</p>
+   ${MAPKEYS.map(([k,l])=>field(l+(k==='name'||k==='phone'?' *':''),`<select data-map="${k}"><option value="-1">— تجاهل —</option>${imp.head.map((h,i)=>`<option value="${i}" ${imp.map[k]===i?'selected':''}>${esc(h||'عمود '+(i+1))}</option>`).join('')}</select>`)).join('')}
+   <div class="panel"><b>المعاينة:</b><br>✅ جديد هيتضاف: <b>${a.ok.length}</b><br>♻️ مكرر (رقم موجود) هيتخطى: <b>${a.dup.length}</b><br>⚠️ ناقص اسم أو رقم هيتخطى: <b>${a.bad.length}</b>${a.bad.length?' (صفوف: '+a.bad.slice(0,15).join('، ')+(a.bad.length>15?'…':'')+')':''}
+   ${a.ok.length?`<table style="margin-top:8px"><tr><th>الاسم</th><th>الموبايل</th><th>الخدمة</th><th>الفرع</th></tr>${a.ok.slice(0,5).map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.phone)}</td><td>${esc(x.service)}</td><td>${esc(x.branch)}</td></tr>`).join('')}</table>`:''}</div>
+   <div class="btns"><button class="btn dark" data-act="commitImport" ${a.ok.length?'':'disabled'}>تأكيد وإضافة ${a.ok.length}</button><button class="btn light" data-act="closeSheet">إلغاء</button></div>`);
+}
+function commitImport(){
+  const t=today();
+  imp.res.ok.forEach(x=>db.patients.push({id:uid(),code:db.nextCode++,archived:false,log:[{d:t,t:'استيراد من ملف'}],name:x.name,phone:x.phone,service:x.service,branch:x.branch,status:'active',registered:t,last:x.last,next:x.next,sessions:'',notes:x.notes}));
+  const n=imp.res.ok.length;imp=null;closeSheet();save();toast('تم استيراد '+n+' مريض');
+}
+function saveSettings(f){
+  const d=Object.fromEntries(new FormData(f));
+  const sv=d.services.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const[a,b]=l.split('|');return{n:a.trim(),d:Math.max(1,parseInt(toLatin(b||''))||14)}});
+  const br=d.branches.split('\n').map(l=>l.trim()).filter(Boolean);
+  if(!sv.length||!br.length){toast('لازم خدمة وفرع على الأقل');return}
+  db.settings.services=sv;db.settings.branches=br;db.settings.inactiveDays=Math.max(1,parseInt(d.inactive)||30);
+  save();toast('تم حفظ الإعدادات');
+}
+
+/* ---------- الأحداث ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-tab]');
+  if(t){ui.tab=t.dataset.tab;closeSheet();window.scrollTo(0,0);render();return}
+  if(e.target.id==='ov'){closeSheet();return}
+  const a=e.target.closest('[data-act]');if(!a)return;
+  const id=a.dataset.id,act=a.dataset.act;
+  if(act==='add')patientForm();
+  else if(act==='open')openPatient(id);
+  else if(act==='edit')patientForm(db.patients.find(x=>x.id===id));
+  else if(act==='done')doneSheet(id);
+  else if(act==='archive'){if(confirm('أرشفة المريض؟ مش هيتحذف، وتقدر ترجعه من الأرشيف.')){const p=db.patients.find(x=>x.id===id);p.archived=true;p.log.push({d:today(),t:'تمت الأرشفة'});closeSheet();save();toast('تمت الأرشفة')}}
+  else if(act==='restore'){const p=db.patients.find(x=>x.id===id);p.archived=false;p.log.push({d:today(),t:'تم الاسترجاع من الأرشيف'});closeSheet();save();toast('تم الاسترجاع')}
+  else if(act==='closeSheet')closeSheet();
+  else if(act==='toggleArch'){ui.arch=!ui.arch;ui.lim=100;render()}
+  else if(act==='more'){ui.lim+=100;rList()}
+  else if(act==='exportJson')exportJson();
+  else if(act==='exportCsv')exportCsv();
+  else if(act==='pickJson')$('#fJson').click();
+  else if(act==='pickCsv')$('#fCsv').click();
+  else if(act==='commitImport')commitImport();
+});
+document.addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=e.target;
+  if(f.id==='pform')savePatient(f);else if(f.id==='dform')saveDone(f);else if(f.id==='sform')saveSettings(f);
+});
+document.addEventListener('input',e=>{if(e.target.id==='q'){ui.q=e.target.value;ui.lim=100;rList()}});
+document.addEventListener('change',e=>{
+  const i=e.target.id;
+  if(i==='fb'||i==='fs'||i==='fst'){ui[i]=e.target.value;ui.lim=100;rList()}
+  else if(e.target.dataset&&e.target.dataset.map&&imp){imp.map[e.target.dataset.map]=+e.target.value;importSheet()}
+});
+$('#fJson').onchange=async e=>{const f=e.target.files[0];if(f)restoreJson(await f.text());e.target.value=''};
+$('#fCsv').onchange=async e=>{const f=e.target.files[0];if(f)startImport(await f.arrayBuffer());e.target.value=''};
+
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+render();
+</script>
+</body>
+</html>

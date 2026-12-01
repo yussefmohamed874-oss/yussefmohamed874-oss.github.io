@@ -50,7 +50,7 @@ export default function App() {
               <span className="text-xs font-bold">{label}</span>
             </button>) : (
             <button key={k} onClick={() => go(href)} className={`flex flex-col items-center justify-center min-h-[64px] gap-0.5 ${tab === k ? 'text-gold-600 dark:text-gold-400' : 'text-navy-600 dark:text-navy-100/70'}`}>
-              <Icon n={ic} fill={false} /><span className="text-xs font-bold">{label}</span>
+              <Icon n={ic} c="w-7 h-7" /><span className="text-xs font-bold">{label}</span>
             </button>))}
         </div>
       </nav>

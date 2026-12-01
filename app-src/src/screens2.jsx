@@ -107,7 +107,7 @@ export function Form({ id, preset }) {
         <Label>ملاحظات شخصية (اختياري)</Label>
         <textarea className="field !py-3" rows={3} value={d.notes} onChange={(e) => set('notes', e.target.value)} />
       </main>
-      <div className="fixed inset-x-0 bottom-[calc(64px+env(safe-area-inset-bottom))] z-40 p-3 bg-gradient-to-t from-[#f5f7fb] dark:from-navy-950 to-transparent">
+      <div className="fixed inset-x-0 bottom-[calc(84px+max(env(safe-area-inset-bottom),14px))] z-40 p-3 bg-gradient-to-t from-[#f5f7fb] dark:from-navy-950 to-transparent">
         <button className="btn-primary w-full !min-h-[54px] text-lg shadow-lg" disabled={busy} onClick={submit}>{busy ? 'جارٍ الحفظ…' : 'حفظ المنشور'}</button>
       </div>
     </>

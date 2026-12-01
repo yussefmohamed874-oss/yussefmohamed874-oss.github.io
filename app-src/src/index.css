@@ -8,7 +8,7 @@
 
 html, body { background: #f5f7fb; -webkit-tap-highlight-color: transparent; }
 html.dark, html.dark body { background: #071428; color-scheme: dark; }
-html { font-size: 19px; } body { font-family: Cairo, system-ui, sans-serif; font-size: 1rem; min-height: 100vh; overscroll-behavior-y: contain; }
+html { font-size: 16px; touch-action: manipulation; -webkit-text-size-adjust: 100%; } html, body { overflow-x: clip; max-width: 100%; } body { font-family: Cairo, system-ui, sans-serif; font-size: 1rem; min-height: 100vh; overscroll-behavior-y: contain; }
 @layer components {
   .card { @apply rounded-2xl bg-white dark:bg-navy-900 border border-navy-100 dark:border-navy-800 shadow-sm; }
   .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 min-h-[48px] font-bold active:scale-[.98]; }

@@ -40,17 +40,17 @@ export default function App() {
   const tab = { '': 'home', cats: 'cats', cat: 'cats', add: 'add', edit: 'add', favs: 'favs', search: 'search' }[parts[0] || ''] ?? '';
   const nav = [['home', '#/', 'home', 'الرئيسية'], ['cats', '#/cats', 'grid', 'الأقسام'], ['add', '#/add', 'plus', 'إضافة'], ['favs', '#/favs', 'star', 'المفضلة'], ['search', '#/search', 'search', 'البحث']];
   return (
-    <div className="min-h-screen max-w-2xl mx-auto text-navy-900 dark:text-navy-50 pb-[calc(72px+env(safe-area-inset-bottom))]">
+    <div className="min-h-screen w-full text-navy-900 dark:text-navy-50 pb-[calc(72px+env(safe-area-inset-bottom))]">
       {screen}
       <nav className="fixed bottom-0 inset-x-0 z-50 bg-white dark:bg-navy-900 border-t border-navy-100 dark:border-navy-800 pb-[env(safe-area-inset-bottom)]">
-        <div className="max-w-2xl mx-auto grid grid-cols-5">
+        <div className="w-full grid grid-cols-5">
           {nav.map(([k, href, ic, label]) => k === 'add' ? (
             <button key={k} onClick={() => go(href)} className="flex flex-col items-center justify-center min-h-[64px] -mt-5" aria-label={label}>
               <span className="bg-gold-500 text-navy-950 rounded-full p-3 shadow-lg"><Icon n={ic} c="w-7 h-7" /></span>
-              <span className="text-[11px] font-bold">{label}</span>
+              <span className="text-xs font-bold">{label}</span>
             </button>) : (
             <button key={k} onClick={() => go(href)} className={`flex flex-col items-center justify-center min-h-[64px] gap-0.5 ${tab === k ? 'text-gold-600 dark:text-gold-400' : 'text-navy-600 dark:text-navy-100/70'}`}>
-              <Icon n={ic} fill={false} /><span className="text-[11px] font-bold">{label}</span>
+              <Icon n={ic} fill={false} /><span className="text-xs font-bold">{label}</span>
             </button>))}
         </div>
       </nav>

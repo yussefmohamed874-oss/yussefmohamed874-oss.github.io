@@ -95,7 +95,7 @@ export function Section({ id }) {
   const base = (posts || []).filter((p) => p.section === id || (id === 'replies' && p.isQuickReply));
   const list = base.filter((p) => (!f.sub || p.subsection === f.sub) && (!f.branch || (p.branches || []).includes(f.branch)) && (!f.tag || (p.tags || []).includes(f.tag)));
   const Row = ({ items, k }) => items?.length ? (
-    <div className="flex gap-2 overflow-x-auto pb-1 -mx-4 px-4">
+    <div className="flex gap-2 overflow-x-auto pb-1 px-1">
       <button className={`chip shrink-0 ${!f[k] ? 'chip-on' : ''}`} onClick={() => setF({ ...f, [k]: '' })}>الكل</button>
       {items.map((x) => <button key={x} className={`chip shrink-0 ${f[k] === x ? 'chip-on' : ''}`} onClick={() => setF({ ...f, [k]: f[k] === x ? '' : x })}>{x}</button>)}
     </div>) : null;
@@ -132,7 +132,7 @@ export function Search() {
       <Header title="البحث" />
       <main className="p-4 space-y-3">
         <input ref={ref} className="field" type="search" placeholder="اكتب كلمة مفتاحية…" value={q} onChange={(e) => setQ(e.target.value)} />
-        <div className="flex gap-2 overflow-x-auto pb-1 -mx-4 px-4">
+        <div className="flex gap-2 overflow-x-auto pb-1 px-1">
           <button className={`chip shrink-0 ${!sec ? 'chip-on' : ''}`} onClick={() => setSec('')}>كل الأقسام</button>
           {SECTIONS.map((s) => <button key={s.id} className={`chip shrink-0 ${sec === s.id ? 'chip-on' : ''}`} onClick={() => setSec(sec === s.id ? '' : s.id)}>{s.short || s.name}</button>)}
         </div>

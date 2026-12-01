@@ -4,7 +4,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig({
   base: './',
-  build: { outDir: '../library', emptyOutDir: true },
+  build: { outDir: '../app', emptyOutDir: true },
   plugins: [
     react(),
     VitePWA({

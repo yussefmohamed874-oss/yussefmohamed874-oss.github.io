@@ -63,6 +63,7 @@ export function Home() {
               <span className="text-xs text-navy-600 dark:text-navy-100/60">{fmtNum(c.n)} منشور</span>
             </button>))}
         </div>
+        <p className="text-center text-xs text-navy-600 dark:text-navy-100/50">الإصدار ٦</p>
         {posts && posts.length === 0 && <Empty text="المكتبة فارغة. اضغط «إضافة» لإنشاء أول منشور." />}
       </main>
     </>
